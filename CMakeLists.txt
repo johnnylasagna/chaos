@@ -20,7 +20,6 @@ add_executable(chaos-vm
     src/vm/chip.cpp
     src/vm/cpu.cpp
     src/vm/disk.cpp
-    src/vm/img.cpp
     src/vm/memory.cpp
     src/vm/vm.cpp
     src/vm/display.cpp

@@ -1,18 +1,16 @@
 #include "chaos/vm/machine.hpp"
 
-#include "chaos/vm/img.hpp"
-
 #include <future>
 
 namespace Chaos {
 
-Machine::Machine(const std::string &path_) : path(path_) {}
+Machine::Machine(const std::string &path_) : path(path_), disk(path_) {}
 
 std::expected<void, Error> Machine::init() {
-	auto loadResult = Chaos::Img::load(disk, path);
+	auto diskResult = disk.init();
 
-	if (!loadResult) {
-		return std::unexpected(loadResult.error());
+	if (!diskResult) {
+		return std::unexpected(diskResult.error());
 	}
 
 	auto copyResult = bus.copyFromDisk(0, 0, 512);
@@ -53,12 +51,6 @@ std::expected<void, Error> Machine::run() {
 
 	if (!debugResult) {
 		return std::unexpected(debugResult.error());
-	}
-
-	auto saveResult = Chaos::Img::save(disk, path);
-
-	if (!saveResult) {
-		return std::unexpected(saveResult.error());
 	}
 
 	return {};
