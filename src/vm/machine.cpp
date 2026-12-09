@@ -71,7 +71,11 @@ std::expected<void, Error> Machine::runDisplay() {
 		display.show();
 	}
 
-	running.store(false);
+	auto stopResult = stop();
+
+	if (!stopResult) {
+		return std::unexpected(stopResult.error());
+	}
 
 	return {};
 }
@@ -84,7 +88,12 @@ std::expected<void, Error> Machine::runChip() {
 		}();
 
 		if (!runResult) {
-			running.store(false);
+			auto stopResult = stop();
+
+			if (!stopResult) {
+				return std::unexpected(stopResult.error());
+			}
+
 			return std::unexpected(runResult.error());
 		}
 
@@ -95,12 +104,17 @@ std::expected<void, Error> Machine::runChip() {
 }
 
 std::expected<void, Error> Machine::runDebug() {
-	while (running.load()) {
-		debug.run();
-	}
+	while (!running.load())
+		;
 
+	debug.run();
+
+	return {};
+}
+
+std::expected<void, Error> Machine::stop() {
+	running.store(false);
 	debug.exit();
-
 	return {};
 }
 

@@ -38,6 +38,8 @@ class Machine {
 	std::expected<void, Error> runDisplay();
 	std::expected<void, Error> runChip();
 	std::expected<void, Error> runDebug();
+
+	std::expected<void, Error> stop();
 };
 
 } // namespace Chaos
