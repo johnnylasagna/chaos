@@ -6,7 +6,7 @@ Cpu::Cpu() {
 	registers.resize(RegisterCount);
 	flags.resize(FlagCount);
 
-	writeRegister(Register::RETSP, Chaos::RamSize);
+	writeRegister(Register::RETSP, RamSize);
 }
 
 std::expected<void, Error> Cpu::execute(Bus &bus) {
@@ -748,8 +748,6 @@ bool Cpu::getTrapStatus() const { return trap; }
 
 void Cpu::setTrapStatus(bool status) { trap = status; }
 
-std::pair<std::vector<std::uint64_t>, std::vector<std::uint8_t>> Cpu::getState() const {
-	return {registers, flags};
-}
+std::pair<std::vector<std::uint64_t>, std::vector<std::uint8_t>> Cpu::getState() const { return {registers, flags}; }
 
 } // namespace Chaos

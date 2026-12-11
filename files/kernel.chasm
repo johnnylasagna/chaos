@@ -1,3 +1,8 @@
+// Syscall dispatcher
+// A = Syscall number
+// B, C, D = Syscall arguments
+// E = Return value
+
 LABEL calls
     CMPI A 0
     JE loop
@@ -13,21 +18,41 @@ LABEL calls
 
     JMP invalid_syscall
 
+// Print a character
+// B = Character code
+// C = X coordinate
+// D = Y coordinate
+
 LABEL print
     SYS_PRINT
     KRET
+
+// Read data from disk into memory
+// B = Disk address
+// C = Memory destination address
+// D = Number of bytes
 
 LABEL read
     SYS_READ
     KRET
 
+// Write data from memory to disk
+// B = Disk address
+// C = Memory source address
+// D = Number of bytes
+
 LABEL write
     SYS_WRITE
     KRET
 
+// Invalid syscall number
+// E = Error code (-1)
+
 LABEL invalid_syscall
+    MOVI E -1
     KRET
 
+// Syscall 0: Placeholder
 LABEL loop
     JMP loop
 

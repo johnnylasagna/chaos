@@ -18,8 +18,8 @@ class Bus {
 	template <typename T> std::expected<T, Error> read(std::uint64_t address);
 	template <typename T> std::expected<void, Error> write(std::uint64_t address, T value);
 
-	std::expected<void, Error> copyFromDisk(std::uint64_t diskAddress, std::uint64_t memoryAddress, std::size_t size);
-	std::expected<void, Error> copyToDisk(std::uint64_t diskAddress, std::uint64_t memoryAddress, std::size_t size);
+	std::expected<size_t, Error> copyFromDisk(std::uint64_t diskAddress, std::uint64_t memoryAddress, std::size_t size);
+	std::expected<size_t, Error> copyToDisk(std::uint64_t diskAddress, std::uint64_t memoryAddress, std::size_t size);
 
   private:
 	Memory &ram;
