@@ -11,6 +11,8 @@ LABEL calls
     CMPI A 3
     JE write
 
+    JMP invalid_syscall
+
 LABEL print
     SYS_PRINT
     KRET
@@ -21,6 +23,9 @@ LABEL read
 
 LABEL write
     SYS_WRITE
+    KRET
+
+LABEL invalid_syscall
     KRET
 
 LABEL loop
