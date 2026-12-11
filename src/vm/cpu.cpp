@@ -6,7 +6,7 @@ Cpu::Cpu() {
 	registers.resize(RegisterCount);
 	flags.resize(FlagCount);
 
-	writeRegister(Register::RETSP, 4096);
+	writeRegister(Register::RETSP, Chaos::RamSize);
 }
 
 std::expected<void, Error> Cpu::execute(Bus &bus) {
